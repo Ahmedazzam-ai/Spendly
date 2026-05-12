@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Spendly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0A0F;
+      --surface:   #111118;
+      --card:      #1A1A24;
+      --primary:   #00D4AA;
+      --primary-2: #00A882;
+      --accent:    #FFB347;
+      --danger:    #FF6B6B;
+      --purple:    #8B5CF6;
+      --text:      #F0F0F5;
+      --muted:     #6B6B8A;
+      --dim:       #3D3D52;
+      --divider:   #1E1E2C;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background orbs ── */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 650px; height: 650px;
+      top: -220px; left: -180px;
+      background: radial-gradient(circle, rgba(0,212,170,.10) 0%, transparent 70%);
+    }
+    body::after {
+      width: 500px; height: 500px;
+      bottom: -160px; right: -160px;
+      background: radial-gradient(circle, rgba(139,92,246,.08) 0%, transparent 70%);
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 60px 0 48px;
+      animation: fadeUp .7s ease both;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .logo-box {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 900;
+      color: #000;
+      box-shadow: 0 0 30px rgba(0,212,170,.35);
+      flex-shrink: 0;
+      letter-spacing: -1px;
+    }
+
+    .logo-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      color: var(--text);
+    }
+    .logo-name span { color: var(--primary); }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 300;
+    }
+    .subtitle strong { color: var(--primary); font-weight: 500; }
+
+    /* ── Badges ── */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      border: 1px solid;
+    }
+    .badge-green  { color: var(--primary); border-color: rgba(0,212,170,.3);  background: rgba(0,212,170,.06);  }
+    .badge-purple { color: var(--purple);  border-color: rgba(139,92,246,.3); background: rgba(139,92,246,.06); }
+    .badge-red    { color: var(--danger);  border-color: rgba(255,107,107,.3); background: rgba(255,107,107,.06); }
+    .badge-amber  { color: var(--accent);  border-color: rgba(255,179,71,.3);  background: rgba(255,179,71,.06);  }
+
+    /* ── Divider ── */
+    .rule {
+      border: none;
+      border-top: 1px solid var(--divider);
+      margin: 40px 0;
+    }
+
+    /* ── Highlight card ── */
+    .highlight {
+      background: linear-gradient(135deg, rgba(0,212,170,.10), rgba(139,92,246,.06));
+      border: 1px solid rgba(0,212,170,.2);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 32px;
+      animation: fadeUp .5s ease both;
+    }
+    .highlight-icon { font-size: 36px; flex-shrink: 0; }
+    .highlight h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .highlight p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+    /* ── Accordion sections ── */
+    .section {
+      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 18px;
+      overflow: hidden;
+      animation: fadeUp .5s ease both;
+    }
+    .section:nth-child(1) { animation-delay: .05s }
+    .section:nth-child(2) { animation-delay: .10s }
+    .section:nth-child(3) { animation-delay: .15s }
+    .section:nth-child(4) { animation-delay: .20s }
+    .section:nth-child(5) { animation-delay: .25s }
+    .section:nth-child(6) { animation-delay: .30s }
+    .section:nth-child(7) { animation-delay: .35s }
+    .section:nth-child(8) { animation-delay: .40s }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 22px;
+      cursor: pointer;
+      user-select: none;
+      transition: background .2s;
+    }
+    .section-header:hover { background: rgba(0,212,170,.04); }
+
+    .section-icon {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .chevron {
+      color: var(--dim);
+      font-size: 18px;
+      transition: transform .3s ease;
+    }
+    .section.open .chevron { transform: rotate(180deg); }
+
+    .section-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+    .section.open .section-body { max-height: 600px; }
+
+    .section-body p {
+      padding: 18px 22px 22px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.75;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* ── Finance note banner ── */
+    .finance-note {
+      background: rgba(255,179,71,.07);
+      border: 1px solid rgba(255,179,71,.2);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+      animation: fadeUp .5s .42s ease both;
+    }
+    .finance-note span:first-child { font-size: 22px; flex-shrink: 0; }
+    .finance-note p {
+      color: var(--accent);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .finance-note strong { font-weight: 600; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--dim);
+      font-size: 13px;
+      animation: fadeUp .5s ease both;
+    }
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .footer-brand span { color: var(--primary); }
+
+    /* ── Animation ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .highlight { flex-direction: column; gap: 12px; }
+      h1 { font-size: 2rem; }
+      .finance-note { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <header>
+    <div class="logo-row">
+      <div class="logo-box">S</div>
+      <div class="logo-name">Spend<span>ly</span></div>
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">
+      Effective date: <strong>January 1, 2025</strong> &nbsp;·&nbsp; Last updated: <strong>2025</strong>
+    </p>
+
+    <div class="badges">
+      <span class="badge badge-green">✓ No data collected</span>
+      <span class="badge badge-green">✓ 100% offline</span>
+      <span class="badge badge-purple">✓ No account needed</span>
+      <span class="badge badge-amber">✓ Financial data stays local</span>
+      <span class="badge badge-red">✗ Zero ads or tracking</span>
+    </div>
+  </header>
+
+  <hr class="rule" />
+
+  <!-- TL;DR -->
+  <div class="highlight">
+    <div class="highlight-icon">🔐</div>
+    <div>
+      <h2>The short version</h2>
+      <p>Spendly does not collect, transmit, or share any of your data — including your financial records. Every expense, budget, and setting you enter is stored only on your device. We have no servers, no accounts, and no access to your information whatsoever.</p>
+    </div>
+  </div>
+
+  <!-- Finance-specific note -->
+  <div class="finance-note">
+    <span>💰</span>
+    <p><strong>Your financial data is sensitive.</strong> We understand that. That's exactly why Spendly was built to work entirely offline with zero data transmission. Your spending habits, income figures, and budget details never leave your phone.</p>
+  </div>
+
+  <!-- Accordion sections -->
+  <div id="sections">
+
+    <div class="section open">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon" style="background:rgba(0,212,170,.1);">📋</div>
+        <div class="section-title">Information We Collect</div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="section-body">
+        <p>Spendly collects <strong>no information whatsoever</strong>. We do not collect your name, email address, phone number, location, device identifiers, IP address, or any usage data. The expenses and budgets you log are stored solely on your device and are never transmitted anywhere.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon" style="background:rgba(139,92,246,.1);">💾</div>
+        <div class="section-title">How Your Data Is Stored</div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="section-body">
+        <p>All data — including your expense records, categories, budget limits, currency preferences, and name — is stored locally on your Android device using SharedPreferences. This is a private, sandboxed storage area accessible only by Spendly. Uninstalling the app permanently deletes all data associated with it.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon" style="background:rgba(255,179,71,.1);">🌐</div>
+        <div class="section-title">Internet &amp; Network Access</div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="section-body">
+        <p>Spendly does not request internet permission and makes zero network connections. The app functions entirely offline. There are no remote servers, cloud sync features, REST APIs, or any form of network communication built into Spendly.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon" style="background:rgba(255,107,107,.1);">🚫</div>
+        <div class="section-title">Advertising &amp; Third Parties</div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="section-body">
+        <p>Spendly contains no advertisements and no third-party SDKs. We do not integrate with analytics platforms (such as Firebase Analytics, Mixpanel, or similar), advertising networks, social media platforms, or any other external services. There are no third parties to share your data with.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon" style="background:rgba(0,212,170,.1);">🔔</div>
+        <div class="section-title">App Permissions</div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="section-body">
+        <p>Spendly requests only the minimum permissions required for its features. No permission is used to access, collect, or transmit personal data. All permissions operate locally on your device. You can review and manage permissions at any time in your Android device settings under Apps → Spendly → Permissions.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon" style="background:rgba(139,92,246,.1);">👶</div>
+        <div class="section-title">Children's Privacy</div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="section-body">
+        <p>Spendly does not knowingly collect personal information from any users, including children under the age of 13. Since no data is collected by the app under any circumstances, Spendly is safe for all age groups from a data-privacy perspective.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon" style="background:rgba(255,179,71,.1);">🔄</div>
+        <div class="section-title">Changes to This Policy</div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="section-body">
+        <p>We may update this privacy policy from time to time. Any changes will be reflected on this page with a revised effective date. Since Spendly collects no user data, changes to this policy are unlikely to impact your privacy. We recommend reviewing this page periodically for any updates.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon" style="background:rgba(0,212,170,.1);">📬</div>
+        <div class="section-title">Contact Us</div>
+        <div class="chevron">⌄</div>
+      </div>
+      <div class="section-body">
+        <p>If you have any questions or concerns about this privacy policy or the Spendly app, please reach out through the Google Play Store listing. Since we collect no personal data, there is nothing to request, modify, or delete — but we welcome any questions you might have about how the app works.</p>
+      </div>
+    </div>
+
+  </div><!-- /sections -->
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">Spend<span>ly</span> &nbsp;·&nbsp; v1.0.0</div>
+    <div>© 2025 Spendly. All rights reserved.</div>
+    <div>Your financial data stays on your device. Always.</div>
+  </footer>
+
+</div>
+
+<script>
+  function toggle(header) {
+    header.closest('.section').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
